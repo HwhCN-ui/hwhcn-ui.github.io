@@ -1,0 +1,200 @@
+const translations = {
+  zh: {
+    'header.subtitle': 'Academic Homepage',
+    'nav.about': '关于',
+    'nav.research': '研究',
+    'nav.education': '教育',
+    'nav.experience': '经历',
+    'nav.publications': '论文',
+    'nav.contact': '联系',
+    'hero.eyebrow': '学术主页',
+    'hero.name': '胡文晗',
+    'hero.title': '硕士研究生 · 计算机科学与技术',
+    'hero.summary': '目前就读于吉林大学计算机科学与技术学院，研究兴趣涵盖大语言模型、分布式系统、联邦学习与大模型安全。',
+    'hero.tag1': '大语言模型',
+    'hero.tag2': '分布式系统',
+    'hero.tag3': '联邦学习',
+    'hero.tag4': '大模型安全',
+    'hero.btnScholar': 'Google Scholar',
+    'hero.btnGithub': 'GitHub',
+    'hero.btnPublications': '论文成果',
+    'hero.photoTip': '这里可替换为你的个人头像',
+    'stats.city': '出生地',
+    'stats.cityValue': '江西省南昌市',
+    'stats.degree': '当前身份',
+    'stats.degreeValue': '研究生',
+    'stats.focus': '研究兴趣',
+    'stats.focusValue': 'LLMs / Systems / FL / Safety',
+    'about.kicker': 'About',
+    'about.title': '个人简介',
+    'about.p1': '胡文晗，英文名 Wenhan Hu，男，出生于江西省南昌市。目前为吉林大学计算机科学与技术学院计算机科学与技术专业硕士研究生。',
+    'about.p2': '本科阶段就读于江西理工大学信息工程学院计算机科学与技术专业。现阶段主要关注大语言模型与系统协同方向，尤其对分布式智能、联邦学习以及大模型安全问题感兴趣。',
+    'about.nameLabel': '姓名',
+    'about.genderLabel': '性别',
+    'about.genderValue': '男',
+    'about.birthLabel': '出生地',
+    'about.birthValue': '江西省南昌市',
+    'about.currentLabel': '当前单位',
+    'about.currentValue': '吉林大学计算机科学与技术学院',
+    'research.kicker': 'Research',
+    'research.title': '研究方向',
+    'research.llmTitle': '大语言模型',
+    'research.llmDesc': '关注模型能力、推理效率、场景落地与多模型协同。',
+    'research.dsTitle': '分布式系统',
+    'research.dsDesc': '关注资源调度、端边云协同、系统扩展性与鲁棒性。',
+    'research.flTitle': '联邦学习',
+    'research.flDesc': '关注隐私保护、协同训练、异构设备与跨域泛化问题。',
+    'research.safeTitle': '大模型安全',
+    'research.safeDesc': '关注模型安全、可信性、攻击防御与风险治理。',
+    'education.kicker': 'Education',
+    'education.title': '教育经历',
+    'education.jxustTitle': '江西理工大学 · 信息工程学院',
+    'education.jxustMajor': '计算机科学与技术（本科）',
+    'education.jxustLoc': '江西省南昌市',
+    'education.jluTitle': '吉林大学 · 计算机科学与技术学院',
+    'education.jluMajor': '计算机科学与技术（硕士）',
+    'education.jluLoc': '吉林省长春市',
+    'exp.kicker': 'Experience',
+    'exp.title': '实习经历与动态',
+    'exp.teleaiTitle': '中国电信人工智能研究院（TeleAI）',
+    'exp.teleaiTeam': '所属团队：AIFlow',
+    'exp.teleaiDesc': '参与 AI Flow 相关研究与技术工作，关注大模型、系统协同与场景落地。',
+    'exp.newsTitle': '媒体报道',
+    'exp.newsDesc': '智传网（AI Flow）被国内知名科技媒体「机器之心」报道。',
+    'exp.newsBtn': '查看报道',
+    'pub.kicker': 'Publications',
+    'pub.title': '论文成果',
+    'pub.badgeReview': '综述论文',
+    'pub.citationsLabel': '引用量',
+    'pub.desc': '论文围绕 AI Flow 框架展开，讨论端边云协同、家族模型以及基于连接与交互的智能涌现，为大模型与通信系统融合提供系统化视角。',
+    'pub.readPaper': '查看论文',
+    'pub.projectLink': '相关项目',
+    'pub.note': '站点支持通过 GitHub Actions 定时刷新论文引用数据，默认每日自动更新一次。',
+    'contact.kicker': 'Contact',
+    'contact.title': '学术链接',
+    'contact.scholar': '查看学术主页',
+    'contact.github': '查看代码仓库',
+    'contact.project': 'AI Flow 相关项目',
+    'footer.note': 'Built for GitHub Pages · Bilingual · Academic style'
+  },
+  en: {
+    'header.subtitle': 'Academic Homepage',
+    'nav.about': 'About',
+    'nav.research': 'Research',
+    'nav.education': 'Education',
+    'nav.experience': 'Experience',
+    'nav.publications': 'Publications',
+    'nav.contact': 'Contact',
+    'hero.eyebrow': 'Academic Homepage',
+    'hero.name': 'Wenhan Hu',
+    'hero.title': 'M.S. Student · Computer Science and Technology',
+    'hero.summary': 'I am currently a master’s student at the College of Computer Science and Technology, Jilin University. My interests include large language models, distributed systems, federated learning, and LLM safety.',
+    'hero.tag1': 'Large Language Models',
+    'hero.tag2': 'Distributed Systems',
+    'hero.tag3': 'Federated Learning',
+    'hero.tag4': 'LLM Safety',
+    'hero.btnScholar': 'Google Scholar',
+    'hero.btnGithub': 'GitHub',
+    'hero.btnPublications': 'Publications',
+    'hero.photoTip': 'Replace this area with your portrait photo',
+    'stats.city': 'Birthplace',
+    'stats.cityValue': 'Nanchang, Jiangxi, China',
+    'stats.degree': 'Current Status',
+    'stats.degreeValue': 'Graduate Student',
+    'stats.focus': 'Research',
+    'stats.focusValue': 'LLMs / Systems / FL / Safety',
+    'about.kicker': 'About',
+    'about.title': 'Biography',
+    'about.p1': 'Wenhan Hu is a graduate student in Computer Science and Technology at the College of Computer Science and Technology, Jilin University. He was born in Nanchang, Jiangxi, China.',
+    'about.p2': 'He received his B.Eng. in Computer Science and Technology from the School of Information Engineering, Jiangxi University of Science and Technology. His current interests focus on large language models and system-oriented intelligence, with particular attention to distributed intelligence, federated learning, and LLM safety.',
+    'about.nameLabel': 'Name',
+    'about.genderLabel': 'Gender',
+    'about.genderValue': 'Male',
+    'about.birthLabel': 'Birthplace',
+    'about.birthValue': 'Nanchang, Jiangxi, China',
+    'about.currentLabel': 'Affiliation',
+    'about.currentValue': 'College of Computer Science and Technology, Jilin University',
+    'research.kicker': 'Research',
+    'research.title': 'Research Interests',
+    'research.llmTitle': 'Large Language Models',
+    'research.llmDesc': 'Focusing on model capability, inference efficiency, deployment, and multi-model collaboration.',
+    'research.dsTitle': 'Distributed Systems',
+    'research.dsDesc': 'Interested in resource scheduling, device-edge-cloud collaboration, scalability, and robustness.',
+    'research.flTitle': 'Federated Learning',
+    'research.flDesc': 'Interested in privacy-preserving training, collaboration across heterogeneous devices, and generalization.',
+    'research.safeTitle': 'LLM Safety',
+    'research.safeDesc': 'Interested in model security, trustworthiness, defense mechanisms, and risk governance.',
+    'education.kicker': 'Education',
+    'education.title': 'Education',
+    'education.jxustTitle': 'Jiangxi University of Science and Technology · School of Information Engineering',
+    'education.jxustMajor': 'B.Eng. in Computer Science and Technology',
+    'education.jxustLoc': 'Nanchang, Jiangxi, China',
+    'education.jluTitle': 'Jilin University · College of Computer Science and Technology',
+    'education.jluMajor': 'M.S. in Computer Science and Technology',
+    'education.jluLoc': 'Changchun, Jilin, China',
+    'exp.kicker': 'Experience',
+    'exp.title': 'Internship & News',
+    'exp.teleaiTitle': 'China Telecom Artificial Intelligence Institute (TeleAI)',
+    'exp.teleaiTeam': 'Team: AIFlow',
+    'exp.teleaiDesc': 'Contributed to AI Flow related research and engineering work, with a focus on large models, system collaboration, and real-world deployment.',
+    'exp.newsTitle': 'Media Coverage',
+    'exp.newsDesc': 'Zhichuanwang (AI Flow) was reported by the well-known Chinese tech media outlet Synced / Jiqizhixin.',
+    'exp.newsBtn': 'Read News',
+    'pub.kicker': 'Publications',
+    'pub.title': 'Selected Publication',
+    'pub.badgeReview': 'Review Article',
+    'pub.citationsLabel': 'Citations',
+    'pub.desc': 'This paper introduces the AI Flow framework, highlighting device-edge-cloud collaboration, familial models, and connectivity- and interaction-based intelligence emergence as a systematic perspective for integrating large models with communication systems.',
+    'pub.readPaper': 'Read Paper',
+    'pub.projectLink': 'Project',
+    'pub.note': 'The site can refresh citation data via GitHub Actions. By default, it is scheduled to update once per day.',
+    'contact.kicker': 'Contact',
+    'contact.title': 'Academic Links',
+    'contact.scholar': 'Open Scholar Profile',
+    'contact.github': 'Open GitHub Profile',
+    'contact.project': 'AI Flow Related Project',
+    'footer.note': 'Built for GitHub Pages · Bilingual · Academic style'
+  }
+};
+
+const docLang = document.documentElement;
+const langButtons = document.querySelectorAll('[data-lang-btn]');
+const translatable = document.querySelectorAll('[data-i18n]');
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.zh;
+  translatable.forEach((node) => {
+    const key = node.dataset.i18n;
+    if (dict[key]) node.textContent = dict[key];
+  });
+  langButtons.forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.langBtn === lang);
+  });
+  docLang.lang = lang === 'en' ? 'en' : 'zh-CN';
+  localStorage.setItem('site-lang', lang);
+}
+
+langButtons.forEach((btn) => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
+});
+
+const preferredLang = localStorage.getItem('site-lang') || 'zh';
+setLanguage(preferredLang);
+
+document.getElementById('current-year').textContent = new Date().getFullYear();
+
+async function loadScholarData() {
+  try {
+    const response = await fetch('./data/scholar.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    const paperCitations = data?.paper?.citations;
+    if (typeof paperCitations === 'number') {
+      document.getElementById('paper-citation-count').textContent = paperCitations;
+    }
+  } catch (error) {
+    console.warn('Unable to load scholar data:', error);
+  }
+}
+
+loadScholarData();
