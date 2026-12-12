@@ -235,7 +235,7 @@ img { max-width: 100%; display: block; }
 .portrait-card {
   padding: 18px;
   background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(243, 234, 223, 0.9));
-  border: 1px dashed #d8c3aa;
+  border: 1px solid transparent;
   border-radius: 24px;
 }
 .portrait {
@@ -245,11 +245,6 @@ img { max-width: 100%; display: block; }
   border-radius: 22px;
   border: 1px solid rgba(230, 216, 199, 0.95);
   background: #f3ebdf;
-}
-.portrait-caption {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 .mini-stats {
   display: grid;
