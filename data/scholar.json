@@ -1,9 +1,32 @@
 {
-  "updated_at": "2026-04-15T00:00:00Z",
+  "updated_at": "2026-12-12",
   "paper": {
     "title": "AI Flow: Perspectives, Scenarios, and Approaches",
     "doi": "10.1007/s44336-025-00031-y",
-    "citations": 45,
-    "source": "initial_seed"
+    "citations": 87,
+    "source": "google_scholar",
+    "scholar_id": "9yKSN-GCB0IC",
+    "cites_id": "5579342401672743587",
+    "checked": "2026-12-12"
+  },
+  "papers": {
+    "fedscan": {
+      "title": "Spectral-Constrained Robust Aggregation for Secure LoRA-Based Federated Learning",
+      "doi": null,
+      "scholar_id": null,
+      "citations": null
+    },
+    "strap": {
+      "title": "Backdoor Poisoning Mitigation for Federated LoRA via Structural Adaptive Control",
+      "doi": "10.1145/3799682.3841114",
+      "scholar_id": "UeHWp8X0CEIC",
+      "citations": null
+    },
+    "fedsdg": {
+      "title": "Identifiable Gated Residual Personalization for Federated Parameter-Efficient Fine-Tuning",
+      "doi": "10.1007/978-3-032-37627-5_17",
+      "scholar_id": "qjMakFHDy7sC",
+      "citations": null
+    }
   }
 }

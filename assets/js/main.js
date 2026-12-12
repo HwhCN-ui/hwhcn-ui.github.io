@@ -65,11 +65,16 @@ const translations = {
     'pub.kicker': 'Publications',
     'pub.title': '论文成果',
     'pub.badgeReview': '综述论文',
-    'pub.citationsLabel': '引用量',
+    'pub.accepted': '已录用',
+    'pub.equal': '* 共同第一作者',
+    'pub.code': '代码',
+    'pub.cited': '引用',
+    'pub.fedscan': 'FedSCAN 先降低异常客户端更新的权重，再逐块裁剪聚合结果的奇异值，限制恶意更新沿主奇异方向累积。',
+    'pub.strap': 'StrAP 先用干净的验证数据评估各客户端在多轮训练中的可靠性，再检查聚合后的 LoRA 秩通道，抑制后门，同时尽量保留模型在正常样本上的准确率。',
+    'pub.fedsdg': 'FedSDG 将共享和私有 LoRA 分支分开训练。它以主干网络为参照校准私有残差的尺度，让每层的门控权重更准确地反映个性化程度，且不增加通信量。',
     'pub.desc': '论文围绕 AI Flow 框架展开，讨论端边云协同、家族模型以及基于连接与交互的智能涌现，为大模型与通信系统融合提供系统化视角。',
     'pub.readPaper': '查看论文',
     'pub.projectLink': '相关项目',
-    'pub.note': '站点支持通过 GitHub Actions 定时刷新论文引用数据，默认每日自动更新一次。',
     'contact.kicker': 'Contact',
     'contact.title': '学术链接',
     'contact.scholar': '查看学术主页',
@@ -141,13 +146,18 @@ const translations = {
     'exp.newsDesc': 'Zhichuanwang (AI Flow) was reported by the well-known Chinese tech media outlet Synced / Jiqizhixin.',
     'exp.newsBtn': 'Read News',
     'pub.kicker': 'Publications',
-    'pub.title': 'Selected Publication',
+    'pub.title': 'Selected Publications',
     'pub.badgeReview': 'Review Article',
-    'pub.citationsLabel': 'Citations',
+    'pub.accepted': 'Accepted',
+    'pub.equal': '* Equal contribution',
+    'pub.code': 'Code',
+    'pub.cited': 'Citations',
+    'pub.fedscan': 'FedSCAN downweights outlying client updates, then clips singular values in each LoRA block to keep malicious updates from accumulating along dominant directions.',
+    'pub.strap': 'StrAP uses clean validation data to track client reliability across rounds. After aggregation, it targets suspicious LoRA rank channels to mitigate backdoors while preserving accuracy on clean data.',
+    'pub.fedsdg': 'FedSDG separates shared and private LoRA branches. It calibrates private residuals against the backbone so that layer-wise gates reflect the degree of personalization without extra communication.',
     'pub.desc': 'This paper introduces the AI Flow framework, highlighting device-edge-cloud collaboration, familial models, and connectivity- and interaction-based intelligence emergence as a systematic perspective for integrating large models with communication systems.',
     'pub.readPaper': 'Read Paper',
     'pub.projectLink': 'Project',
-    'pub.note': 'The site can refresh citation data via GitHub Actions. By default, it is scheduled to update once per day.',
     'contact.kicker': 'Contact',
     'contact.title': 'Academic Links',
     'contact.scholar': 'Open Scholar Profile',
@@ -188,10 +198,20 @@ async function loadScholarData() {
     const response = await fetch('./data/scholar.json', { cache: 'no-store' });
     if (!response.ok) return;
     const data = await response.json();
-    const paperCitations = data?.paper?.citations;
-    if (typeof paperCitations === 'number') {
-      document.getElementById('paper-citation-count').textContent = paperCitations;
-    }
+    const records = { ...data.papers, 'ai-flow': data.paper };
+    document.querySelectorAll('[data-citation]').forEach((link) => {
+      const paper = records[link.dataset.citation];
+      if (paper?.source !== 'google_scholar' || !Number.isSafeInteger(paper.citations) ||
+          paper.citations < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(paper.checked)) return;
+      link.querySelector('strong').textContent = paper.citations;
+      if (/^\d+$/.test(paper.cites_id || '')) {
+        link.href = 'https://scholar.google.com/scholar?cites=' + paper.cites_id;
+      }
+      link.title = 'Google Scholar · ' + paper.checked;
+      link.hidden = false;
+      const time = link.closest('article').querySelector('.publication-source time');
+      if (time) time.dateTime = time.textContent = paper.checked;
+    });
   } catch (error) {
     console.warn('Unable to load scholar data:', error);
   }

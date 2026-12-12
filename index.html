@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=pub-20261212" />
 </head>
 <body>
   <div class="page-shell">
@@ -200,20 +200,84 @@
           <span class="section-kicker" data-i18n="pub.kicker">Publications</span>
           <h2 data-i18n="pub.title">论文成果</h2>
         </div>
-        <article class="card publication-card">
+        <article class="card publication-card" id="fedscan">
+          <a class="publication-visual" href="assets/images/publication_fedscan.png" target="_blank" rel="noreferrer">
+            <img src="assets/images/publication_fedscan.png" alt="FedSCAN · Figure 1" loading="lazy" width="1548" height="675" />
+          </a>
+          <div class="publication-body">
+            <div class="publication-badges">
+              <span class="pill">KDD 2027</span>
+              <span class="pill accepted" data-i18n="pub.accepted">已录用</span>
+              <a class="pill paper-citation-pill" href="https://scholar.google.com/citations?user=rMbnhTsAAAAJ" target="_blank" rel="noreferrer" title="Google Scholar" data-citation="fedscan" hidden>
+                <span data-i18n="pub.cited">引用</span><strong></strong>
+              </a>
+            </div>
+            <h3>Spectral-Constrained Robust Aggregation for Secure LoRA-Based Federated Learning</h3>
+            <p class="publication-authors"><strong>Wenhan Hu</strong>, Zhe Wang, Rui Huang, Gang Yan</p>
+            <p class="publication-desc" data-i18n="pub.fedscan">FedSCAN 先降低异常客户端更新的权重，再逐块裁剪聚合结果的奇异值，限制恶意更新沿主奇异方向累积。</p>
+            <div class="publication-actions">
+              <a class="button button-primary" href="https://github.com/HwhCN-ui/FedSCAN" target="_blank" rel="noreferrer" data-i18n="pub.code">代码</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card publication-card" id="strap">
+          <a class="publication-visual" href="assets/images/publication_strap.png" target="_blank" rel="noreferrer">
+            <img src="assets/images/publication_strap.png" alt="StrAP · Figure 1" loading="lazy" width="1542" height="843" />
+          </a>
+          <div class="publication-body">
+            <div class="publication-badges">
+              <span class="pill">CIKM 2026</span>
+              <a class="pill paper-citation-pill" href="https://scholar.google.com/citations?user=rMbnhTsAAAAJ" target="_blank" rel="noreferrer" title="Google Scholar" data-citation="strap" hidden>
+                <span data-i18n="pub.cited">引用</span><strong></strong>
+              </a>
+            </div>
+            <h3>Backdoor Poisoning Mitigation for Federated LoRA via Structural Adaptive Control</h3>
+            <p class="publication-authors"><strong>Wenhan Hu</strong>, Zhe Wang, Gang Yan</p>
+            <p class="publication-desc" data-i18n="pub.strap">StrAP 先用干净的验证数据评估各客户端在多轮训练中的可靠性，再检查聚合后的 LoRA 秩通道，抑制后门，同时尽量保留模型在正常样本上的准确率。</p>
+            <div class="publication-actions">
+              <a class="button button-primary" href="https://doi.org/10.1145/3799682.3841114" target="_blank" rel="noreferrer" data-i18n="pub.readPaper">查看论文</a>
+              <a class="button button-secondary" href="https://github.com/HwhCN-ui/StrAP" target="_blank" rel="noreferrer" data-i18n="pub.code">代码</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card publication-card" id="fedsdg">
+          <a class="publication-visual" href="assets/images/publication_fedsdg.png" target="_blank" rel="noreferrer">
+            <img src="assets/images/publication_fedsdg.png" alt="FedSDG · Figure 1" loading="lazy" width="1420" height="816" />
+          </a>
+          <div class="publication-body">
+            <div class="publication-badges">
+              <span class="pill">ECCV 2026</span>
+              <a class="pill paper-citation-pill" href="https://scholar.google.com/citations?user=rMbnhTsAAAAJ" target="_blank" rel="noreferrer" title="Google Scholar" data-citation="fedsdg" hidden>
+                <span data-i18n="pub.cited">引用</span><strong></strong>
+              </a>
+            </div>
+            <h3>Identifiable Gated Residual Personalization for Federated Parameter-Efficient Fine-Tuning</h3>
+            <p class="publication-authors">Huimin Huang<sup>*</sup>, <strong>Wenhan Hu</strong><sup>*</sup>, Gang Yan</p>
+            <p class="publication-note" data-i18n="pub.equal">* 共同第一作者</p>
+            <p class="publication-desc" data-i18n="pub.fedsdg">FedSDG 将共享和私有 LoRA 分支分开训练。它以主干网络为参照校准私有残差的尺度，让每层的门控权重更准确地反映个性化程度，且不增加通信量。</p>
+            <div class="publication-actions">
+              <a class="button button-primary" href="https://doi.org/10.1007/978-3-032-37627-5_17" target="_blank" rel="noreferrer" data-i18n="pub.readPaper">查看论文</a>
+              <a class="button button-secondary" href="https://github.com/ahuang0324/fedsdg" target="_blank" rel="noreferrer" data-i18n="pub.code">代码</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card publication-card" id="ai-flow">
           <div class="publication-visual">
             <img src="assets/images/publication_ai_flow.png" alt="AI Flow publication figure" />
           </div>
           <div class="publication-body">
             <div class="publication-badges">
-              <span class="pill" data-i18n="pub.badgeReview">Review Article</span>
-              <span class="pill paper-citation-pill">
-                <span data-i18n="pub.citationsLabel">引用量</span>
-                <strong id="paper-citation-count">45</strong>
-              </span>
+              <span class="pill">Vicinagearth 2026</span>
+              <span class="pill" data-i18n="pub.badgeReview">综述论文</span>
+              <a class="pill paper-citation-pill" href="https://scholar.google.com/scholar?cites=5579342401672743587" target="_blank" rel="noreferrer" title="Google Scholar · 2026-12-12" data-citation="ai-flow">
+                <span data-i18n="pub.cited">引用</span><strong id="paper-citation-count">87</strong>
+              </a>
             </div>
             <h3>AI Flow: Perspectives, Scenarios, and Approaches</h3>
-            <p class="publication-authors">Hongjun An, Wenhan Hu, Sida Huang, Siqi Huang, Ruanjun Li, Yuanzhi Liang, Jiawei Shao, Yiliang Song, Zihan Wang, Cheng Yuan, Chi Zhang, Hongyuan Zhang, Wenhao Zhuang, Xuelong Li</p>
+            <p class="publication-authors">Hongjun An, <strong>Wenhan Hu</strong>, Sida Huang, Siqi Huang, Ruanjun Li, Yuanzhi Liang, Jiawei Shao, Yiliang Song, Zihan Wang, Cheng Yuan, Chi Zhang, Hongyuan Zhang, Wenhao Zhuang, Xuelong Li</p>
             <p class="publication-desc" data-i18n="pub.desc">
               论文围绕 AI Flow 框架展开，讨论端边云协同、家族模型以及基于连接与交互的智能涌现，为大模型与通信系统融合提供系统化视角。
             </p>
@@ -221,9 +285,7 @@
               <a class="button button-primary" href="https://link.springer.com/article/10.1007/s44336-025-00031-y" target="_blank" rel="noreferrer" data-i18n="pub.readPaper">查看论文</a>
               <a class="button button-secondary" href="https://github.com/TeleAI-AI-Flow/AI-Flow-Ruyi" target="_blank" rel="noreferrer" data-i18n="pub.projectLink">相关项目</a>
             </div>
-            <p class="publication-note" data-i18n="pub.note">
-              站点支持通过 GitHub Actions 定时刷新论文引用数据，默认每日自动更新一次。
-            </p>
+            <p class="publication-note publication-source">Google Scholar · <time datetime="2026-12-12">2026-12-12</time></p>
           </div>
         </article>
       </section>
@@ -256,6 +318,6 @@
     </footer>
   </div>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=pub-20261212"></script>
 </body>
 </html>

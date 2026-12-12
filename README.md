@@ -7,20 +7,19 @@
 - 教育经历 / 实习经历 / 研究方向 / 论文成果
 - 头像占位图
 - 论文大图展示
-- GitHub Actions 自动刷新论文引用数据
+- 按论文展示 Google Scholar 引用量及核对日期
 
 ## 目录结构
 
 ```text
 .
-├── .github/workflows/update-scholar.yml
 ├── assets
 │   ├── css/style.css
 │   ├── images
 │   │   ├── avatar-placeholder.svg
 │   │   ├── jlu-badge.svg
 │   │   ├── jxust-badge.svg
-│   │   └── publication_ai_flow.png
+│   │   └── publication_*.png
 │   └── js/main.js
 ├── data/scholar.json
 ├── index.html
@@ -37,21 +36,11 @@
    - `assets/images/avatar.jpg`
    然后把 `index.html` 里的 `avatar-placeholder.svg` 改成 `avatar.jpg`。
 
-## 自动更新引用量
+## 更新引用量
 
-项目已经包含 GitHub Actions 工作流：
+在仓库根目录运行 `python3 scripts/update_scholar.py`，或传入从本人公开 Google Scholar 主页保存的 UTF-8 HTML 文件路径。检查 `git diff -- data/scholar.json` 后再发布。正式仓库未配置定时任务。
 
-- 每天自动执行一次
-- 运行 `scripts/update_scholar.py`
-- 刷新 `data/scholar.json`
-- 自动提交到仓库
-
-默认更新的是论文：
-
-- **AI Flow: Perspectives, Scenarios, and Approaches**
-- DOI: `10.1007/s44336-025-00031-y`
-
-> 说明：由于 Google Scholar 前端爬取稳定性较差，这里优先采用 OpenAlex / Semantic Scholar 公开接口更新引用量。前端页面读取 `data/scholar.json` 并展示最新结果。
+脚本按个人主页、论文标题和已知条目 ID 核对每篇论文，遇到空值、未收录或匹配不唯一时保留原记录。没有可信数字的论文不显示引用徽标。为避免混用不同数据库的统计口径，不用其他来源覆盖 Scholar 数字。页面从 `data/scholar.json` 加载数据，HTML 中保留首次发布时的引用快照。
 
 ## 可继续自定义
 
