@@ -10,6 +10,12 @@
     "checked": "2026-12-12"
   },
   "papers": {
+    "sefir": {
+      "title": "SEFIR: Safety Detection in Frozen Multimodal Large Language Models via Internal Evidence Fusion",
+      "doi": null,
+      "scholar_id": null,
+      "citations": null
+    },
     "fedscan": {
       "title": "Spectral-Constrained Robust Aggregation for Secure LoRA-Based Federated Learning",
       "doi": null,
