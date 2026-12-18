@@ -26,6 +26,10 @@ const translations = {
     'stats.focusValue': 'LLMs / Systems / FL / Safety',
     'about.kicker': 'About',
     'about.title': '个人简介',
+    'about.star': '为主页点星',
+    'about.starred': '已点亮',
+    'about.thanks': '谢谢你的鼓励！',
+    'about.starHint': '点星保存在当前浏览器，再点一次可取消。',
     'about.p1': '胡文晗（Wenhan Hu），江西南昌人。2025 年进入吉林大学计算机科学与技术学院攻读硕士学位，师从王喆老师。已通过硕博连读选拔，将于 2027 年在燕刚老师指导下攻读博士学位。',
     'about.p2': '本科阶段就读于江西理工大学信息工程学院计算机科学与技术专业。现阶段主要关注大语言模型与系统协同方向，尤其对分布式智能、联邦学习以及大模型安全问题感兴趣。',
     'about.nameLabel': '姓名',
@@ -116,6 +120,10 @@ const translations = {
     'stats.focusValue': 'LLMs / Systems / FL / Safety',
     'about.kicker': 'About',
     'about.title': 'Biography',
+    'about.star': 'Star this page',
+    'about.starred': 'Starred',
+    'about.thanks': 'Thank you!',
+    'about.starHint': 'Saved in this browser. Click again to remove your star.',
     'about.p1': 'Wenhan Hu is from Nanchang, Jiangxi, China. He began his master’s studies in computer science at Jilin University in 2025 under the supervision of Zhe Wang. In 2027, he will begin his PhD at the same university with Gang Yan as his advisor.',
     'about.p2': 'He received his B.Eng. in Computer Science and Technology from the School of Information Engineering, Jiangxi University of Science and Technology. His current interests focus on large language models and system-oriented intelligence, with particular attention to distributed intelligence, federated learning, and LLM safety.',
     'about.nameLabel': 'Name',
@@ -185,6 +193,41 @@ const docLang = document.documentElement;
 const langButtons = document.querySelectorAll('[data-lang-btn]');
 const translatable = document.querySelectorAll('[data-i18n]');
 
+// Site stars stay in this browser; no account or network request is needed.
+const starButton = document.getElementById('home-star');
+const starKey = 'homepage-star';
+function readPreference(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function savePreference(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Keep the in-page state. */ }
+}
+
+let starred = readPreference(starKey) === '1';
+function renderStar(animate = false) {
+  if (!starButton) return;
+  const dict = docLang.lang === 'en' ? translations.en : translations.zh;
+  starButton.setAttribute('aria-pressed', String(starred));
+  starButton.setAttribute('aria-label', dict['about.star']);
+  starButton.title = dict['about.starHint'];
+  starButton.querySelector('.star-label').textContent = dict[starred ? 'about.starred' : 'about.star'];
+  starButton.classList.toggle('star-pop', starred && animate);
+}
+
+if (starButton) {
+  starButton.addEventListener('click', () => {
+    starred = !starred;
+    savePreference(starKey, starred ? '1' : '0');
+    renderStar(true);
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== starKey && event.key !== null) return;
+    starred = readPreference(starKey) === '1';
+    renderStar();
+  });
+  starButton.closest('.star-row').hidden = false;
+}
+
 function setLanguage(lang) {
   const dict = translations[lang] || translations.zh;
   translatable.forEach((node) => {
@@ -195,14 +238,15 @@ function setLanguage(lang) {
     btn.classList.toggle('is-active', btn.dataset.langBtn === lang);
   });
   docLang.lang = lang === 'en' ? 'en' : 'zh-CN';
-  localStorage.setItem('site-lang', lang);
+  renderStar();
+  savePreference('site-lang', lang);
 }
 
 langButtons.forEach((btn) => {
   btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
 });
 
-const preferredLang = localStorage.getItem('site-lang') || 'zh';
+const preferredLang = readPreference('site-lang') || 'zh';
 setLanguage(preferredLang);
 
 document.getElementById('current-year').textContent = new Date().getFullYear();
