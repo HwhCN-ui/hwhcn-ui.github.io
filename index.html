@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=9dbf812f" />
+  <link rel="stylesheet" href="assets/css/style.css?v=501ebfab" />
 </head>
 <body>
   <div class="page-shell">
@@ -100,6 +100,11 @@
                 </svg>
                 <span class="star-label"></span>
               </button>
+              <span class="star-total" role="status" aria-atomic="true">
+                <span data-i18n="about.starTotal">累计点星</span>
+                <strong id="home-star-count">—</strong>
+              </span>
+              <span class="star-failure" role="alert" data-i18n="about.starFailure" hidden>未能确认点星，请刷新查看。</span>
               <span class="star-thanks" data-i18n="about.thanks">谢谢你的鼓励！</span>
             </div>
           </article>
@@ -370,6 +375,6 @@
     </footer>
   </div>
 
-  <script src="assets/js/main.js?v=cafe11d0"></script>
+  <script src="assets/js/main.js?v=bcf05b52"></script>
 </body>
 </html>

@@ -326,8 +326,22 @@ img { max-width: 100%; display: block; }
   border-color: #dca555;
 }
 .home-star[aria-pressed="true"] .star-shape { fill: #ffbc32; stroke: #a65b0b; }
+.home-star:disabled { cursor: progress; opacity: 0.72; }
+.star-total {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.star-total strong { color: var(--accent-2); font-variant-numeric: tabular-nums; font-size: 1rem; }
+.star-failure { color: #993919; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .star-row .star-thanks, .star-row .star-failure { flex-basis: 100%; }
+}
 .star-thanks { font-size: 0.92rem; color: var(--muted); }
-.home-star[aria-pressed="false"] + .star-thanks { display: none; }
+.home-star[aria-pressed="false"] ~ .star-thanks { display: none; }
 @media (hover: hover) {
   .home-star:hover { background: #fff1d6; border-color: #c1873d; }
 }

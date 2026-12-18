@@ -29,7 +29,10 @@ const translations = {
     'about.star': '为主页点星',
     'about.starred': '已点亮',
     'about.thanks': '谢谢你的鼓励！',
-    'about.starHint': '点星保存在当前浏览器，再点一次可取消。',
+    'about.starHint': '每次点亮累计一次，取消不扣减。',
+    'about.starTotal': '累计点星',
+    'about.starSending': '点亮中…',
+    'about.starFailure': '未能确认点星，请刷新查看。',
     'about.p1': '胡文晗（Wenhan Hu），江西南昌人。2025 年进入吉林大学计算机科学与技术学院攻读硕士学位，师从王喆老师。已通过硕博连读选拔，将于 2027 年在燕刚老师指导下攻读博士学位。',
     'about.p2': '本科阶段就读于江西理工大学信息工程学院计算机科学与技术专业。现阶段主要关注大语言模型与系统协同方向，尤其对分布式智能、联邦学习以及大模型安全问题感兴趣。',
     'about.nameLabel': '姓名',
@@ -123,7 +126,10 @@ const translations = {
     'about.star': 'Star this page',
     'about.starred': 'Starred',
     'about.thanks': 'Thank you!',
-    'about.starHint': 'Saved in this browser. Click again to remove your star.',
+    'about.starHint': 'Each star adds one to the total. Removing it does not subtract a star.',
+    'about.starTotal': 'Total stars',
+    'about.starSending': 'Starring…',
+    'about.starFailure': 'Star not confirmed. Refresh to check.',
     'about.p1': 'Wenhan Hu is from Nanchang, Jiangxi, China. He began his master’s studies in computer science at Jilin University in 2025 under the supervision of Zhe Wang. In 2027, he will begin his PhD at the same university with Gang Yan as his advisor.',
     'about.p2': 'He received his B.Eng. in Computer Science and Technology from the School of Information Engineering, Jiangxi University of Science and Technology. His current interests focus on large language models and system-oriented intelligence, with particular attention to distributed intelligence, federated learning, and LLM safety.',
     'about.nameLabel': 'Name',
@@ -193,9 +199,36 @@ const docLang = document.documentElement;
 const langButtons = document.querySelectorAll('[data-lang-btn]');
 const translatable = document.querySelectorAll('[data-i18n]');
 
-// Site stars stay in this browser; no account or network request is needed.
+// The public counter stores only a total. Each browser retains its own button state.
 const starButton = document.getElementById('home-star');
 const starKey = 'homepage-star';
+const starCount = document.getElementById('home-star-count');
+const counterKey = 'stars_aff2ab35638bc200dc99ba74fd8b';
+let lastTotal = null;
+
+async function updateStarCount(action) {
+  const url = 'https://countapi.mileshilliard.com/api/v1/' + action + '/' + counterKey;
+  const response = await fetch(url, {
+    cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+    redirect: 'error', signal: AbortSignal.timeout(9000)
+  });
+  const data = await response.json();
+  const empty = action === 'get' && response.status === 404 && data?.error === 'Key not found';
+  const value = empty ? 0 : Number(data?.value);
+  if (!empty && (!response.ok || data?.key !== counterKey ||
+      !/^\d+$/.test(String(data.value)) || !Number.isSafeInteger(value) ||
+      (action === 'hit' && value < 1))) throw new Error('Invalid star count');
+  // A read started before a click may finish after it.
+  lastTotal = Math.max(lastTotal ?? 0, value);
+  starCount.textContent = lastTotal.toLocaleString(docLang.lang);
+}
+
+function refreshStarCount() {
+  updateStarCount('get').catch(() => {
+    if (lastTotal === null) starCount.textContent = '—';
+  });
+}
+
 function readPreference(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -210,22 +243,47 @@ function renderStar(animate = false) {
   starButton.setAttribute('aria-pressed', String(starred));
   starButton.setAttribute('aria-label', dict['about.star']);
   starButton.title = dict['about.starHint'];
-  starButton.querySelector('.star-label').textContent = dict[starred ? 'about.starred' : 'about.star'];
+  starButton.querySelector('.star-label').textContent = dict[starButton.disabled ? 'about.starSending' :
+    (starred ? 'about.starred' : 'about.star')];
   starButton.classList.toggle('star-pop', starred && animate);
 }
 
-if (starButton) {
-  starButton.addEventListener('click', () => {
-    starred = !starred;
+if (starButton && starCount) {
+  const failure = starButton.closest('.star-row').querySelector('.star-failure');
+  starButton.addEventListener('click', async () => {
+    if (starButton.disabled) return;
+    failure.hidden = true;
+    const next = !starred;
+    if (next) {
+      starButton.disabled = true;
+      renderStar();
+      try {
+        await updateStarCount('hit');
+      } catch {
+        // A lost response may already have counted. Never retry a write automatically.
+        failure.hidden = false;
+        return;
+      } finally {
+        starButton.disabled = false;
+        renderStar();
+      }
+    }
+    starred = next;
     savePreference(starKey, starred ? '1' : '0');
     renderStar(true);
   });
   window.addEventListener('storage', (event) => {
     if (event.key !== starKey && event.key !== null) return;
     starred = readPreference(starKey) === '1';
+    failure.hidden = true;
     renderStar();
+    refreshStarCount();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshStarCount();
   });
   starButton.closest('.star-row').hidden = false;
+  refreshStarCount();
 }
 
 function setLanguage(lang) {
